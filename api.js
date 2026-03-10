@@ -1,16 +1,26 @@
 /**
  * AI Assistant Dashboard - 数据 API 服务
- * 提供真实 OpenClaw 数据给 Dashboard 前端
+ * 提供真实 Agent 数据给 Dashboard 前端
  */
 
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
 
+// 加载配置（如果存在）
+let config = {};
+const configPath = path.join(__dirname, 'config.js');
+if (fs.existsSync(configPath)) {
+  config = require('./config.js');
+}
+
 // 配置路径
-const WORKSPACE_ROOT = '/home/gem/workspace/agent';
+const WORKSPACE_ROOT = config.workspaceRoot || '/home/gem/workspace/agent';
 const SESSIONS_PATH = path.join(WORKSPACE_ROOT, 'agents/main/sessions/sessions.json');
-const CLAWHUB_LOCK_PATH = '/home/gem/workspace/agent/workspace/.clawhub/lock.json';
+const CLAWHUB_LOCK_PATH = path.join(WORKSPACE_ROOT, 'workspace/.clawhub/lock.json');
+
+// API 端口
+const PORT = config.port || 3888;
 
 // 读取 JSON 文件
 function readJsonFile(filePath) {
@@ -169,7 +179,7 @@ function getDashboardData() {
     },
     sessions: {
       total: sessions.length,
-      active: sessions.filter(s => s.channel === 'feishu').length,
+      active: sessions.filter(s => s.channel !== 'webchat').length,
       list: sessions.slice(0, 10) // 最近 10 个
     },
     messages: {
@@ -184,8 +194,7 @@ function getDashboardData() {
   };
 }
 
-// 创建 HTTP 服务器
-const PORT = 3888;
+// 创建 HTTP 服务器（PORT 已在文件顶部定义）
 
 const server = http.createServer((req, res) => {
   // 设置 CORS
