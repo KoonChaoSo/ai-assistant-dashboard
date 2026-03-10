@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦞 小梨的 AI 助手 Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+  <!-- 顶部导航 -->
+  <nav class="gradient-bg text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <span class="text-3xl">🦞</span>
+          <div>
+            <h1 class="text-xl font-bold">小梨的 AI 助手 Dashboard</h1>
+            <p class="text-sm opacity-80">OpenClaw 状态监控面板</p>
+          </div>
+        </div>
+        <div class="flex items-center space-x-4">
+          <span id="status-badge" class="bg-green-500 px-3 py-1 rounded-full text-sm font-medium">
+            ● 运行中
+          </span>
+          <button onclick="refreshData()" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-lg transition">
+            🔄 刷新
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="max-w-7xl mx-auto px-4 py-8">
+    <!-- 核心指标卡片 -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <!-- 运行状态 -->
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all duration-300">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm">运行状态</p>
+            <p class="text-2xl font-bold text-green-600 mt-1">正常运行</p>
+            <p class="text-xs text-gray-400 mt-2">已运行 2 天 3 小时</p>
+          </div>
+          <div class="text-4xl">🟢</div>
+        </div>
+      </div>
+
+      <!-- 已安装技能 -->
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all duration-300">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm">已安装技能</p>
+            <p class="text-2xl font-bold text-blue-600 mt-1" id="skills-count">4</p>
+            <p class="text-xs text-gray-400 mt-2">来自 ClawHub</p>
+          </div>
+          <div class="text-4xl">📦</div>
+        </div>
+      </div>
+
+      <!-- 今日消息 -->
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all duration-300">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm">今日消息</p>
+            <p class="text-2xl font-bold text-purple-600 mt-1">127</p>
+            <p class="text-xs text-gray-400 mt-2">+23 条新消息</p>
+          </div>
+          <div class="text-4xl">💬</div>
+        </div>
+      </div>
+
+      <!-- API 使用 -->
+      <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all duration-300">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-gray-500 text-sm">API 使用</p>
+            <p class="text-2xl font-bold text-orange-600 mt-1">¥12.5</p>
+            <p class="text-xs text-gray-400 mt-2">本月累计</p>
+          </div>
+          <div class="text-4xl">💰</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 图表区域 -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <!-- 消息趋势图 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">📈 7 天消息趋势</h3>
+        <canvas id="messageChart" height="200"></canvas>
+      </div>
+
+      <!-- 技能使用分布 -->
+      <div class="bg-white rounded-xl shadow-md p-6">
+        <h3 class="text-lg font-bold text-gray-800 mb-4">📊 技能使用分布</h3>
+        <canvas id="skillsChart" height="200"></canvas>
+      </div>
+    </div>
+
+    <!-- 已安装技能列表 -->
+    <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">📦 已安装技能</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="skills-list">
+        <!-- 技能卡片由 JS 动态生成 -->
+      </div>
+    </div>
+
+    <!-- 最近活动日志 -->
+    <div class="bg-white rounded-xl shadow-md p-6">
+      <h3 class="text-lg font-bold text-gray-800 mb-4">📝 最近活动</h3>
+      <div class="space-y-3" id="activity-log">
+        <!-- 活动日志由 JS 动态生成 -->
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-gray-800 text-white mt-12 py-6">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <p class="text-sm opacity-70">🦞 小梨的 AI 助手 Dashboard · Powered by OpenClaw</p>
+      <p class="text-xs opacity-50 mt-2">最后更新：<span id="last-update">刚刚</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // API 配置
+    const API_BASE = 'http://localhost:3888';
+    let dashboardData = null;
+
+    // 从 API 获取数据
+    async function fetchDashboardData() {
+      try {
+        const response = await fetch(`${API_BASE}/api/dashboard`);
+        if (!response.ok) throw new Error('API 请求失败');
+        return await response.json();
+      } catch (error) {
+        console.error('获取数据失败:', error);
+        // 降级为模拟数据
+        return getMockData();
+      }
+    }
+
+    // 模拟数据（API 不可用时使用）
+    function getMockData() {
+      return {
+        timestamp: new Date().toISOString(),
+        system: { status: 'running', uptime: '2 天 3 小时', model: 'bailian/qwen3.5-plus' },
+        skills: {
+          total: 4,
+          active: 4,
+          list: [
+            { name: 'self-improving-agent', version: '3.0.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 11:24' },
+            { name: 'find-skills', version: '0.1.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 11:36' },
+            { name: 'gog', version: '1.0.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 11:44' },
+            { name: 'github', version: '1.0.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 13:33' }
+          ]
+        },
+        sessions: { total: 4, active: 1, list: [] },
+        messages: { today: 23, total: 127 },
+        charts: {
+          messageTrend: { labels: ['周一', '周二', '周三', '周四', '周五', '周六', '周日'], data: [45, 52, 38, 65, 48, 72, 58] },
+          skillsUsage: { labels: ['self-improving', 'find-skills', 'gog', 'github'], data: [35, 25, 20, 20] }
+        },
+        activities: [
+          { time: '刚刚', action: 'Dashboard 数据刷新', detail: '已加载 4 个技能数据', icon: '🔄' },
+          { time: '2 分钟前', action: '会话创建', detail: '新的飞书会话', icon: '💬' },
+          { time: '15 分钟前', action: '技能安装', detail: 'Github CLI 安装完成', icon: '📦' },
+          { time: '1 小时前', action: '系统启动', detail: 'OpenClaw Gateway 正常运行', icon: '🟢' }
+        ]
+      };
+    }
+
+    // 渲染系统状态
+    function renderSystemStatus(data) {
+      const statusBadge = document.getElementById('status-badge');
+      if (data.system.status === 'running') {
+        statusBadge.className = 'bg-green-500 px-3 py-1 rounded-full text-sm font-medium';
+        statusBadge.textContent = '● 运行中';
+      } else {
+        statusBadge.className = 'bg-red-500 px-3 py-1 rounded-full text-sm font-medium';
+        statusBadge.textContent = '● 已停止';
+      }
+    }
+
+    // 渲染消息统计
+    function renderMessageStats(data) {
+      const messageCard = document.querySelector('.text-purple-600');
+      if (messageCard && data.messages) {
+        messageCard.textContent = data.messages.today;
+      }
+    }
+
+    // 渲染技能列表
+    function renderSkills(data) {
+      const container = document.getElementById('skills-list');
+      const skillsList = data.skills.list || [];
+      
+      container.innerHTML = skillsList.map(skill => `
+        <div class="border border-gray-200 rounded-lg p-4 hover:border-blue-400 transition">
+          <div class="flex items-start justify-between">
+            <div class="flex-1">
+              <h4 class="font-medium text-gray-800">${skill.name}</h4>
+              <p class="text-xs text-gray-500 mt-1">版本：${skill.version || '未知'}</p>
+              <p class="text-xs text-gray-400 mt-1">安装：${skill.installedAt || '未知'}</p>
+            </div>
+            <span class="px-2 py-1 rounded text-xs ${
+              skill.status === 'active' 
+                ? 'bg-green-100 text-green-700' 
+                : 'bg-yellow-100 text-yellow-700'
+            }">
+              ${skill.status === 'active' ? '● 已激活' : '○ 待安装'}
+            </span>
+          </div>
+        </div>
+      `).join('');
+      
+      document.getElementById('skills-count').textContent = data.skills.active || skillsList.length;
+    }
+
+    // 渲染活动日志
+    function renderActivities(data) {
+      const container = document.getElementById('activity-log');
+      const activities = data.activities || [];
+      
+      container.innerHTML = activities.map(activity => `
+        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded-lg transition">
+          <span class="text-2xl">${activity.icon}</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-gray-800">${activity.action}</p>
+            <p class="text-xs text-gray-500">${activity.detail}</p>
+          </div>
+          <span class="text-xs text-gray-400">${activity.time}</span>
+        </div>
+      `).join('');
+    }
+
+    // 初始化图表
+    function initCharts(data) {
+      // 消息趋势图
+      const trendData = data.charts?.messageTrend || { labels: [], data: [] };
+      new Chart(document.getElementById('messageChart'), {
+        type: 'line',
+        data: {
+          labels: trendData.labels || [],
+          datasets: [{
+            label: '消息数',
+            data: trendData.data || [],
+            borderColor: '#667eea',
+            backgroundColor: 'rgba(102, 126, 234, 0.1)',
+            tension: 0.4,
+            fill: true
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true } }
+        }
+      });
+
+      // 技能使用分布
+      const usageData = data.charts?.skillsUsage || { labels: [], data: [] };
+      new Chart(document.getElementById('skillsChart'), {
+        type: 'doughnut',
+        data: {
+          labels: usageData.labels || [],
+          datasets: [{
+            data: usageData.data || [],
+            backgroundColor: [
+              '#667eea', '#764ba2', '#f093fb', '#f5576c', '#4facfe', '#00f2fe'
+            ]
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: { legend: { position: 'bottom' } }
+        }
+      });
+    }
+
+    // 刷新数据
+    async function refreshData() {
+      const btn = event.target;
+      btn.disabled = true;
+      btn.textContent = '🔄 刷新中...';
+      
+      try {
+        dashboardData = await fetchDashboardData();
+        renderAll();
+        document.getElementById('last-update').textContent = new Date().toLocaleTimeString('zh-CN');
+      } catch (error) {
+        alert('❌ 刷新失败：' + error.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔄 刷新';
+      }
+    }
+
+    // 渲染所有内容
+    function renderAll() {
+      if (!dashboardData) return;
+      renderSystemStatus(dashboardData);
+      renderMessageStats(dashboardData);
+      renderSkills(dashboardData);
+      renderActivities(dashboardData);
+    }
+
+    // 页面加载完成后初始化
+    document.addEventListener('DOMContentLoaded', async () => {
+      // 加载数据
+      dashboardData = await fetchDashboardData();
+      
+      // 渲染所有内容
+      renderAll();
+      initCharts(dashboardData);
+      
+      console.log('🦞 Dashboard 已加载', dashboardData);
+    });
+  </script>
+</body>
+</html>
