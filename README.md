@@ -5,7 +5,7 @@
 ## 🎯 功能特性
 
 - ✅ 实时运行状态监控
-- ✅ 已安装技能展示
+- ✅ 已安装插件展示
 - ✅ 消息统计与趋势图
 - ✅ API 使用成本追踪
 - ✅ 最近活动日志
@@ -59,7 +59,7 @@ python3 -m http.server 8080
 
 目前是静态数据，后续可以对接真实数据：
 
-### 方案 A: 读取 OpenClaw 日志文件
+### 方案 A: 读取 Agent 日志文件
 ```javascript
 // 读取 session logs
 fetch('/api/logs')
@@ -67,7 +67,7 @@ fetch('/api/logs')
   .then(data => updateDashboard(data));
 ```
 
-### 方案 B: 调用 OpenClaw API
+### 方案 B: 调用 Agent API
 ```javascript
 // 调用 sessions_list 等 API
 const sessions = await fetch('/api/sessions').then(r => r.json());
@@ -109,4 +109,4 @@ node generate-data.js
 
 ---
 
-**Made with 🦞 by 小梨**
+**Made with ❤️ by AI Assistant**

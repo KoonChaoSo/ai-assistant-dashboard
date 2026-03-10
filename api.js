@@ -145,9 +145,9 @@ function getSystemStatus() {
   return {
     status: 'running',
     uptime: '2 天 3 小时 15 分钟',
-    model: 'bailian/qwen3.5-plus',
-    channel: 'feishu',
-    workspace: '/home/gem/workspace/agent/workspace'
+    model: 'your-model',
+    channel: 'your-channel',
+    workspace: 'your-workspace'
   };
 }
 

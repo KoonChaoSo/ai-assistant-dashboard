@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🦞 小梨的 AI 助手 Dashboard</title>
+  <title>🤖 AI Assistant Dashboard</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <style>
@@ -24,8 +24,8 @@
         <div class="flex items-center space-x-3">
           <span class="text-3xl">🦞</span>
           <div>
-            <h1 class="text-xl font-bold">小梨的 AI 助手 Dashboard</h1>
-            <p class="text-sm opacity-80">OpenClaw 状态监控面板</p>
+            <h1 class="text-xl font-bold">AI Assistant Dashboard</h1>
+            <p class="text-sm opacity-80">AI Agent 状态监控面板</p>
           </div>
         </div>
         <div class="flex items-center space-x-4">
@@ -128,7 +128,7 @@
   <!-- 页脚 -->
   <footer class="bg-gray-800 text-white mt-12 py-6">
     <div class="max-w-7xl mx-auto px-4 text-center">
-      <p class="text-sm opacity-70">🦞 小梨的 AI 助手 Dashboard · Powered by OpenClaw</p>
+      <p class="text-sm opacity-70">🤖 AI Assistant Dashboard · Powered by OpenClaw</p>
       <p class="text-xs opacity-50 mt-2">最后更新：<span id="last-update">刚刚</span></p>
     </div>
   </footer>
@@ -155,15 +155,15 @@
     function getMockData() {
       return {
         timestamp: new Date().toISOString(),
-        system: { status: 'running', uptime: '2 天 3 小时', model: 'bailian/qwen3.5-plus' },
+        system: { status: 'running', uptime: '2 天 3 小时', model: 'your-model' },
         skills: {
           total: 4,
           active: 4,
           list: [
-            { name: 'self-improving-agent', version: '3.0.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 11:24' },
-            { name: 'find-skills', version: '0.1.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 11:36' },
-            { name: 'gog', version: '1.0.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 11:44' },
-            { name: 'github', version: '1.0.0', author: 'ClawHub', status: 'active', installedAt: '2026-03-10 13:33' }
+            { name: 'self-improving-agent', version: '3.0.0', author: 'Plugin Hub', status: 'active', installedAt: '2026-03-10 11:24' },
+            { name: 'find-skills', version: '0.1.0', author: 'Plugin Hub', status: 'active', installedAt: '2026-03-10 11:36' },
+            { name: 'gog', version: '1.0.0', author: 'Plugin Hub', status: 'active', installedAt: '2026-03-10 11:44' },
+            { name: 'github', version: '1.0.0', author: 'Plugin Hub', status: 'active', installedAt: '2026-03-10 13:33' }
           ]
         },
         sessions: { total: 4, active: 1, list: [] },
@@ -173,10 +173,10 @@
           skillsUsage: { labels: ['self-improving', 'find-skills', 'gog', 'github'], data: [35, 25, 20, 20] }
         },
         activities: [
-          { time: '刚刚', action: 'Dashboard 数据刷新', detail: '已加载 4 个技能数据', icon: '🔄' },
-          { time: '2 分钟前', action: '会话创建', detail: '新的飞书会话', icon: '💬' },
-          { time: '15 分钟前', action: '技能安装', detail: 'Github CLI 安装完成', icon: '📦' },
-          { time: '1 小时前', action: '系统启动', detail: 'OpenClaw Gateway 正常运行', icon: '🟢' }
+          { time: '刚刚', action: 'Dashboard 数据刷新', detail: '已加载 4 个插件数据', icon: '🔄' },
+          { time: '2 分钟前', action: '会话创建', detail: '新的会话', icon: '💬' },
+          { time: '15 分钟前', action: '插件安装', detail: 'Github CLI 安装完成', icon: '📦' },
+          { time: '1 小时前', action: '系统启动', detail: 'AI Gateway 正常运行', icon: '🟢' }
         ]
       };
     }
