@@ -23,7 +23,7 @@ module.exports = {
   // 允许的 IP 白名单（可选）
   ipWhitelist: [
     // '127.0.0.1',
-    // '8.138.147.40',
+    // 'YOUR_SERVER_IP',
   ],
   
   // 日志配置

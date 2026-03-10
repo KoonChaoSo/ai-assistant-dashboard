@@ -83,7 +83,7 @@ curl http://localhost:3888/api/dashboard
 编辑 `index.html`，找到：
 
 ```javascript
-const API_BASE = 'http://8.138.147.40:3888';
+const API_BASE = 'http://YOUR_SERVER_IP:3888'; // ⚠️ 替换为你的服务器 IP
 ```
 
 改成你的服务器 IP。
